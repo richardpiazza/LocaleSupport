@@ -40,6 +40,7 @@ public struct LocalizationKeyStrategy: Hashable, Sendable {
     public func key(from: String, prefix: String?) -> String {
         var mutatedFrom = from
         var mutatedPrefix = prefix ?? ""
+        let replacement = NSRegularExpression.escapedTemplate(for: String(separator)) + "$1"
 
         for split in splitting {
             let captureGroup = switch split {
@@ -50,13 +51,13 @@ public struct LocalizationKeyStrategy: Hashable, Sendable {
 
             mutatedFrom = mutatedFrom.replacingOccurrences(
                 of: captureGroup,
-                with: "\(separator)$1",
+                with: replacement,
                 options: .regularExpression,
             )
 
             mutatedPrefix = mutatedPrefix.replacingOccurrences(
                 of: captureGroup,
-                with: "\(separator)$1",
+                with: replacement,
                 options: .regularExpression,
             )
         }

@@ -42,4 +42,15 @@ struct LocalizationKeyStrategyTests {
         key = strategy.key(from: "button444Title", prefix: nil)
         #expect(key == "BUTTON_4_4_4_TITLE")
     }
+
+    @Test func `Literal Separators`() {
+        let grouped = LocalizationKeyStrategy(separator: "\\")
+        #expect(grouped.key(from: "row42Value", prefix: "menu2Action") == #"MENU\2\ACTION\ROW\42\VALUE"#)
+
+        let digits = LocalizationKeyStrategy(splitting: [.anyDigit], separator: "\\")
+        #expect(digits.key(from: "row42", prefix: nil) == #"ROW\4\2"#)
+
+        let dollars = LocalizationKeyStrategy(separator: "$")
+        #expect(dollars.key(from: "row42Value", prefix: nil) == "ROW$42$VALUE")
+    }
 }
